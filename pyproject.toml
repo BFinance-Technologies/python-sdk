@@ -3,11 +3,6 @@ requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.poetry]
-name = "bfinance-sdk"
-version = "0.1.0"
-description = "Official Python SDK for BFinance Business API"
-authors = ["BFinance Technologies <support@bfinance.app>"]
-readme = "README.md"
 packages = [{include = "bfinance"}]
 
 [tool.poetry.dependencies]
