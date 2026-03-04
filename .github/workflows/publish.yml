@@ -3,7 +3,7 @@ name: Publish to PyPI
 on:
   release:
     types: [published]
-  workflow_dispatch:  # Позволяет запустить вручную через UI GitHub
+  workflow_dispatch:
 
 jobs:
   build-and-publish:
@@ -13,7 +13,6 @@ jobs:
       url: https://pypi.org/project/bfinance-sdk/
     permissions:
       contents: read
-      id-token: write  # Для trusted publishing
 
     steps:
       - uses: actions/checkout@v4
@@ -24,11 +23,9 @@ jobs:
           python-version: '3.11'
 
       - name: Install Poetry
-        uses: snok/install-poetry@v1
-        with:
-          version: 1.7.1
-          virtualenvs-create: true
-          virtualenvs-in-project: true
+        run: |
+          pipx install poetry
+          poetry --version
 
       - name: Build package
         run: poetry build
