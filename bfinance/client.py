@@ -2,10 +2,12 @@
 
 from .config import BFinanceConfig
 from .http.client import HttpClient
+from .services.balance import BalanceService
 from .services.budget_cards import BudgetCardsService
 from .services.customers import CustomersService
 from .services.disputes import DisputesService
 from .services.esim import EsimService
+from .services.finance import FinanceService
 from .services.physical_cards import PhysicalCardsService
 from .services.prepaid_cards import PrepaidCardsService
 from .services.utils import UtilsService
@@ -88,3 +90,5 @@ class BFinance:
         self.disputes = DisputesService(http)
         self.esim = EsimService(http)
         self.utils = UtilsService(http)
+        self.balance = BalanceService(http)
+        self.finance = FinanceService(http)

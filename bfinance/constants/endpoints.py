@@ -247,6 +247,18 @@ class UtilsEndpoints:
     BANK_BY_SWIFT = f"{API_PREFIX}/utils/getBankBySwift"
 
 
+class BalanceEndpoints:
+    """Endpoints for balance operations."""
+
+    GET = f"{API_PREFIX}/balance"
+
+
+class FinanceEndpoints:
+    """Endpoints for finance operations."""
+
+    DEPOSIT = f"{API_PREFIX}/finance/deposit"
+
+
 class Endpoints:
     """Main endpoints container with all API endpoints grouped by resource.
 
@@ -269,3 +281,5 @@ class Endpoints:
     disputes = DisputesEndpoints
     esim = EsimEndpoints
     utils = UtilsEndpoints
+    balance = BalanceEndpoints
+    finance = FinanceEndpoints
